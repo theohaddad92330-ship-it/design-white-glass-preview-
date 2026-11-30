@@ -424,54 +424,54 @@ function QuietHoursRow({
   const hasRange = preferences.quiet_hours_start !== null && preferences.quiet_hours_end !== null
 
   return (
-    <SettingsBlock label={t('quietTitle')} description={t('quietDescription')} bare>
-      <SettingsRow
-        title={t('quietRowTitle')}
-        description={t('quietRowDescription')}
-        trailing={
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              type="time"
-              aria-label={t('quietStartLabel')}
-              value={start}
-              onChange={e => {
-                setStart(e.target.value)
-                commit(e.target.value, end)
+    // La ligne porte elle-même son nom et sa phrase : dans la carte « Rythme
+    // et canaux », une seconde carte titrée dirait deux fois la même chose.
+    <SettingsRow
+      title={t('quietTitle')}
+      description={t('quietDescription')}
+      trailing={
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="time"
+            aria-label={t('quietStartLabel')}
+            value={start}
+            onChange={e => {
+              setStart(e.target.value)
+              commit(e.target.value, end)
+            }}
+            className="h-11 rounded-lg border border-[var(--bellum-border)] bg-[var(--bellum-bg-lighter)] px-2 text-sm"
+          />
+          <Text size="sm" className="text-[var(--bellum-text-secondary)]">
+            {t('quietTo')}
+          </Text>
+          <input
+            type="time"
+            aria-label={t('quietEndLabel')}
+            value={end}
+            onChange={e => {
+              setEnd(e.target.value)
+              commit(start, e.target.value)
+            }}
+            className="h-11 rounded-lg border border-[var(--bellum-border)] bg-[var(--bellum-bg-lighter)] px-2 text-sm"
+          />
+          {hasRange && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="min-h-11"
+              onClick={() => {
+                setStart('')
+                setEnd('')
+                onChange({ quiet_hours_start: null, quiet_hours_end: null })
               }}
-              className="h-11 rounded-lg border border-[var(--bellum-border)] bg-[var(--bellum-bg-lighter)] px-2 text-sm"
-            />
-            <Text size="sm" className="text-[var(--bellum-text-secondary)]">
-              {t('quietTo')}
-            </Text>
-            <input
-              type="time"
-              aria-label={t('quietEndLabel')}
-              value={end}
-              onChange={e => {
-                setEnd(e.target.value)
-                commit(start, e.target.value)
-              }}
-              className="h-11 rounded-lg border border-[var(--bellum-border)] bg-[var(--bellum-bg-lighter)] px-2 text-sm"
-            />
-            {hasRange && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="min-h-11"
-                onClick={() => {
-                  setStart('')
-                  setEnd('')
-                  onChange({ quiet_hours_start: null, quiet_hours_end: null })
-                }}
-              >
-                {t('quietClear')}
-              </Button>
-            )}
-          </div>
-        }
-      />
-    </SettingsBlock>
+            >
+              {t('quietClear')}
+            </Button>
+          )}
+        </div>
+      }
+    />
   )
 }
 

@@ -11,7 +11,11 @@ type SettingsBlockProps = {
   /** Un geste du bloc, à droite du titre (« Ajouter », « Exporter »…). */
   actions?: ReactNode
   className?: string
-  /** Sans carte ni titre : les lignes seules, pour qu'un bloc en accueille un autre (« Rythme et canaux »). */
+  /**
+   * Sans carte ni titre : les lignes seules, pour qu'un bloc en accueille un autre (« Rythme et canaux »).
+   * L'en-tête n'existant plus, `description`, `actions`, `tone`, `className` et `testId` ne rendent rien :
+   * le nom du sous-bloc se porte alors sur ses LIGNES, jamais sur une seconde carte (GA-26).
+   */
   bare?: boolean
   testId?: string
 }
@@ -28,8 +32,14 @@ export function SettingsBlock({
   tone = 'default',
   actions,
   className,
+  bare = false,
   testId,
 }: SettingsBlockProps) {
+  // Les lignes SEULES : ni carte, ni en-tête, et aucun conteneur non plus
+  // — `SettingsRow` porte `last:border-b-0`, qui compte ses FRÈRES, si bien
+  // qu'un `<div>` ici couperait la série de filets au milieu de la carte qui
+  // accueille le bloc.
+  if (bare) return <>{children}</>
   const isDanger = tone === 'danger'
   return (
     <section
